@@ -1,26 +1,288 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   CRUMBELLE GLOBAL DESIGN SYSTEM
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand colours */
+
+  --burgundy: #800020;
+  --burgundy-dark: #600018;
+  --burgundy-light: #a33250;
+
+  --gold: #d4b483;
+  --gold-dark: #98713d;
+  --gold-light: #ead8bb;
+
+  --ivory: #fff8f0;
+  --blush: #f5dde0;
+  --white: #ffffff;
+
+  /* Backgrounds and surfaces */
+
+  --background: #fff8f0;
+  --foreground: #302521;
+
+  --surface: #ffffff;
+  --surface-muted: #faf1e8;
+
+  /* Text colours */
+
+  --text-primary: #302521;
+  --text-secondary: #62534d;
+  --text-muted: #796b63;
+
+  /* Borders */
+
+  --border: #e3d5c9;
+  --border-light: #eee4da;
+
+  /* Status colours */
+
+  --success: #237a4b;
+  --success-light: #e7f5ec;
+
+  --warning: #986000;
+  --warning-light: #fff3d6;
+
+  --danger: #b42332;
+  --danger-light: #fce8eb;
+
+  --info: #2563a6;
+  --info-light: #e8f1fc;
+
+  /* Border radius */
+
+  --radius-small: 6px;
+  --radius-medium: 10px;
+  --radius-large: 16px;
+  --radius-extra-large: 24px;
+
+  /* Shadows */
+
+  --shadow-small:
+    0 2px 8px rgba(48, 37, 33, 0.05);
+
+  --shadow-medium:
+    0 6px 20px rgba(48, 37, 33, 0.08);
+
+  --shadow-large:
+    0 12px 36px rgba(48, 37, 33, 0.12);
+
+  /* Layout dimensions */
+
+  --container-width: 1440px;
+  --sidebar-width: 260px;
+  --topbar-height: 72px;
+
+  /* Transitions */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
 }
+
+/* ========================================
+   TAILWIND CSS V4 THEME
+======================================== */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+
+  --color-burgundy: var(--burgundy);
+  --color-burgundy-dark: var(--burgundy-dark);
+  --color-burgundy-light: var(--burgundy-light);
+
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-light: var(--gold-light);
+
+  --color-ivory: var(--ivory);
+  --color-blush: var(--blush);
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-border: var(--border);
+  --color-border-light: var(--border-light);
+
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+
+  /* Typography */
+
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-heading);
   --font-mono: var(--font-geist-mono);
+
+  /* Border radius */
+
+  --radius-brand-sm: var(--radius-small);
+  --radius-brand-md: var(--radius-medium);
+  --radius-brand-lg: var(--radius-large);
+  --radius-brand-xl: var(--radius-extra-large);
+
+  /* Shadows */
+
+  --shadow-brand-sm: var(--shadow-small);
+  --shadow-brand-md: var(--shadow-medium);
+  --shadow-brand-lg: var(--shadow-large);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ========================================
+   GLOBAL BASE STYLES
+======================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+
+    font-family:
+      var(--font-body), Arial, sans-serif;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family:
+      var(--font-heading), Georgia, serif;
+
+    color: var(--burgundy);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background: var(--burgundy);
+    color: var(--white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ========================================
+   SHARED LAYOUT UTILITIES
+======================================== */
+
+@layer components {
+  .brand-container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .section-spacing {
+    padding-block: 80px;
+  }
+
+  .section-heading {
+    font-family:
+      var(--font-heading), Georgia, serif;
+
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+
+  .section-description {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 1024px) {
+    .section-spacing {
+      padding-block: 60px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .brand-container {
+      padding-inline: 16px;
+    }
+
+    .section-spacing {
+      padding-block: 40px;
+    }
+  }
 }
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
