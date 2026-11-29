@@ -286,3 +286,35 @@
 }
 
 
+/* ========================================
+   ADMIN MOBILE SIDEBAR ANIMATION
+======================================== */
+
+@keyframes admin-drawer-in {
+  from {
+    transform: translateX(-100%);
+    opacity: 0.8;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-admin-drawer-in {
+    animation: admin-drawer-in 250ms
+      cubic-bezier(0.22, 1, 0.36, 1)
+      both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-admin-drawer-in {
+    animation: none;
+  }
+}
+
+
+
