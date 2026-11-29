@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/src/generated/prisma
+
+# Local AI development tools
+/.agents/
+/.claude/
+/.windsurf/
+/skills-lock.json
+
+# Allow public environment template
+!.env.example
+
+# Local logs
+*.log
