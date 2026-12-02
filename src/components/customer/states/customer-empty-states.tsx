@@ -122,10 +122,16 @@ export function EmptyWishlist({
    03. Empty Orders
 ========================================= */
 
+interface EmptyOrdersProps
+  extends CustomerStateProps {
+  onShop?: () => void;
+}
+
 export function EmptyOrders({
   size = "md",
+  onShop,
   ...props
-}: CustomerStateProps) {
+}: EmptyOrdersProps) {
   return (
     <EmptyState
       {...props}
@@ -134,10 +140,21 @@ export function EmptyOrders({
       title="No orders yet"
       description="Your sweet moments start here. Once you place an order, you can view its details and track its progress."
       action={
-        <CustomerActionLink
-          href="/shop"
-          label="Start Shopping"
-        />
+        onShop ? (
+          <Button onClick={onShop}>
+            Start Shopping
+
+            <ArrowRight
+              size={17}
+              aria-hidden="true"
+            />
+          </Button>
+        ) : (
+          <CustomerActionLink
+            href="/shop"
+            label="Start Shopping"
+          />
+        )
       }
     />
   );
